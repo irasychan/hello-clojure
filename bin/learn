@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Interactive Clojure learning helper
+# Usage:
+#   ./bin/learn           - Run all exercises
+#   ./bin/learn 01        - Run lesson 01 only
+#   ./bin/learn 01 02 03  - Run lessons 01, 02, 03
+#   ./bin/learn progress  - Show which lessons pass
+
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+LESSONS=(
+  "01:learn-clojure.01-values-and-types-test:Values and Types"
+  "02:learn-clojure.02-collections-test:Collections"
+  "03:learn-clojure.03-functions-test:Functions"
+  "04:learn-clojure.04-control-flow-test:Control Flow"
+  "05:learn-clojure.05-sequences-test:Sequences"
+  "06:learn-clojure.06-destructuring-test:Destructuring"
+  "07:learn-clojure.07-let-and-scope-test:Let and Scope"
+  "08:learn-clojure.08-recursion-test:Recursion"
+  "09:learn-clojure.09-threading-test:Threading Macros"
+  "10:learn-clojure.10-maps-in-depth-test:Maps In Depth"
+  "11:learn-clojure.11-composition-test:Function Composition"
+  "12:learn-clojure.12-atoms-and-state-test:Atoms and State"
+)
+
+run_lesson() {
+  local num="$1"
+  for entry in "${LESSONS[@]}"; do
+    IFS=':' read -r lesson_num ns name <<< "$entry"
+    if [[ "$lesson_num" == "$num" ]]; then
+      echo ""
+      echo "=== Lesson $lesson_num: $name ==="
+      echo ""
+      clojure -M:test -m cognitect.test-runner -n "$ns" 2>&1 || true
+      return
+    fi
+  done
+  echo "Unknown lesson: $num (valid: 01-12)"
+}
+
+show_progress() {
+  echo ""
+  echo "=== Learning Progress ==="
+  echo ""
+  for entry in "${LESSONS[@]}"; do
+    IFS=':' read -r num ns name <<< "$entry"
+    if clojure -M:test -m cognitect.test-runner -n "$ns" 2>&1 | grep -q "0 failures, 0 errors"; then
+      printf "  [x] %s: %s\n" "$num" "$name"
+    else
+      printf "  [ ] %s: %s\n" "$num" "$name"
+    fi
+  done
+  echo ""
+}
+
+if [[ $# -eq 0 ]]; then
+  echo "Running all exercises..."
+  clojure -M:test -m cognitect.test-runner -d test/learn_clojure
+elif [[ "$1" == "progress" ]]; then
+  show_progress
+else
+  for lesson in "$@"; do
+    run_lesson "$(printf '%02d' "$lesson" 2>/dev/null || echo "$lesson")"
+  done
+fi
