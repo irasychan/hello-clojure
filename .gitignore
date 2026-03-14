@@ -11,6 +11,7 @@
 .lein-*
 .lsp/.cache
 .lsp/sqlite.db
+.nrepl.edn
 .nrepl-history
 .nrepl-port
 .portal/vs-code.edn
