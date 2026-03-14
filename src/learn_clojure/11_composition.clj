@@ -1,5 +1,4 @@
 (ns learn-clojure.11-composition
-  (:require [learn-clojure.00-placeholder :refer [__ ___]])
   (:require [clojure.string :as str]))
 
 ;; ============================================================

@@ -1,6 +1,5 @@
 (ns learn-clojure.07-let-and-scope
-  (:require [clojure.string])
-  (:require [learn-clojure.00-placeholder :refer [__ ___]]))
+  (:require [clojure.string]))
 
 ;; ============================================================
 ;; LESSON 7: Let Bindings and Scope

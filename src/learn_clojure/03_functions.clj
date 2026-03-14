@@ -1,5 +1,4 @@
-(ns learn-clojure.03-functions
-  (:require [learn-clojure.00-placeholder :refer [__ ___]]))
+(ns learn-clojure.03-functions)
 
 ;; ============================================================
 ;; LESSON 3: Functions

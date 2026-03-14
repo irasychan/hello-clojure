@@ -1,6 +1,5 @@
 (ns learn-clojure.09-threading
-  (:require [learn-clojure.00-placeholder :refer [__ ___]]
-            [clojure.string :as str]))
+  (:require [clojure.string :as str]))
 
 ;; ============================================================
 ;; LESSON 9: Threading Macros

@@ -1,5 +1,4 @@
-(ns learn-clojure.08-recursion
-  (:require [learn-clojure.00-placeholder :refer [__ ___]]))
+(ns learn-clojure.08-recursion)
 
 ;; ============================================================
 ;; LESSON 8: Recursion

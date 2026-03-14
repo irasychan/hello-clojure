@@ -1,5 +1,4 @@
-(ns learn-clojure.13-hiccup
-  (:require [learn-clojure.00-placeholder :refer [__ ___]]))
+(ns learn-clojure.13-hiccup)
 
 ;; ============================================================
 ;; LESSON 13: Hiccup (HTML as Data)

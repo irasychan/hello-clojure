@@ -1,6 +1,4 @@
-(ns learn-clojure.01-values-and-types
-  ;; (:require [learn-clojure.00-placeholder :refer [__ ___]])
-  )
+(ns learn-clojure.01-values-and-types)
 
 ;; ============================================================
 ;; LESSON 1: Values and Types

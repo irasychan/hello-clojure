@@ -1,5 +1,4 @@
-(ns learn-clojure.06-destructuring
-  (:require [learn-clojure.00-placeholder :refer [__ ___]]))
+(ns learn-clojure.06-destructuring)
 
 ;; ============================================================
 ;; LESSON 6: Destructuring

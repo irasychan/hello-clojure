@@ -1,5 +1,4 @@
-(ns learn-clojure.02-collections
-  (:require [learn-clojure.00-placeholder :refer [__ ___]]))
+(ns learn-clojure.02-collections)
 
 ;; ============================================================
 ;; LESSON 2: Collections

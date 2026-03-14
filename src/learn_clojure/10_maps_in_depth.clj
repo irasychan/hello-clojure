@@ -1,5 +1,4 @@
-(ns learn-clojure.10-maps-in-depth
-  (:require [learn-clojure.00-placeholder :refer [__ ___]]))
+(ns learn-clojure.10-maps-in-depth)
 
 ;; ============================================================
 ;; LESSON 10: Maps In Depth

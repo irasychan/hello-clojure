@@ -1,5 +1,4 @@
-(ns learn-clojure.04-control-flow
-  (:require [learn-clojure.00-placeholder :refer [__ ___]]))
+(ns learn-clojure.04-control-flow)
 
 ;; ============================================================
 ;; LESSON 4: Control Flow

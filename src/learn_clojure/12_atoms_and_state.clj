@@ -1,5 +1,4 @@
-(ns learn-clojure.12-atoms-and-state
-  (:require [learn-clojure.00-placeholder :refer [__ ___]]))
+(ns learn-clojure.12-atoms-and-state)
 
 ;; ============================================================
 ;; LESSON 12: Atoms and State Management

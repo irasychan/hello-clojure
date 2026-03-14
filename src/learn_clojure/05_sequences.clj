@@ -1,5 +1,4 @@
-(ns learn-clojure.05-sequences
-  (:require [learn-clojure.00-placeholder :refer [__ ___]]))
+(ns learn-clojure.05-sequences)
 
 ;; ============================================================
 ;; LESSON 5: Sequences (the seq abstraction)
