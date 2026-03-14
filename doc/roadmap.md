@@ -1,8 +1,7 @@
 # Clojure Learning Roadmap
 
-An interactive, test-driven approach to learning Clojure. Each lesson has an
-exercise file with `__` placeholders — replace them with correct code, then
-run the tests to verify.
+An interactive, test-driven approach to learning Clojure — from zero to
+contributing to Logseq.
 
 ## How It Works
 
@@ -26,95 +25,147 @@ clj
 
 ---
 
-## Level 1: Foundations
-
-These lessons cover the building blocks of every Clojure program.
+## Level 1: Foundations (COMPLETED)
 
 ### 01 — Values and Types
-`src/learn_clojure/01_values_and_types.clj`
-
-Numbers, strings, booleans, nil, keywords. Learn what's truthy and falsy
-(spoiler: almost everything is truthy). Exercises: 13 functions to fill in.
-
 ### 02 — Collections
-`src/learn_clojure/02_collections.clj`
-
-Vectors, lists, maps, and sets — Clojure's immutable data structures.
-Learn `conj`, `assoc`, `get-in`, and how equality works across types.
-Exercises: 14 functions.
-
 ### 03 — Functions
-`src/learn_clojure/03_functions.clj`
-
-`defn`, anonymous functions (`fn` and `#()`), multi-arity, higher-order
-functions, and variadic args. Exercises: 9 functions including closures.
-
 ### 04 — Control Flow
-`src/learn_clojure/04_control_flow.clj`
-
-`if`, `when`, `cond`, `case`, `and`, `or`. No loops yet — that's lesson 8.
-Exercises: 7 functions.
 
 ---
 
-## Level 2: Core Techniques
-
-These lessons unlock the patterns that make Clojure code expressive.
+## Level 2: Core Techniques (COMPLETED)
 
 ### 05 — Sequences
-`src/learn_clojure/05_sequences.clj`
-
-The seq abstraction: `map`, `filter`, `reduce`, `take`, `drop`, `partition`.
-These replace most loops you'd write in other languages.
-Exercises: 10 functions, culminating in a multi-step pipeline.
-
 ### 06 — Destructuring
-`src/learn_clojure/06_destructuring.clj`
-
-Pull apart vectors and maps in function arguments and `let` bindings.
-Nested destructuring, defaults with `:or`. Exercises: 7 functions.
-
 ### 07 — Let Bindings and Scope
-`src/learn_clojure/07_let_and_scope.clj`
-
-`let`, `if-let`, `when-let`, sequential bindings, and shadowing.
-Exercises: 6 functions.
-
 ### 08 — Recursion
-`src/learn_clojure/08_recursion.clj`
-
-`loop`/`recur` for tail-call optimization. Factorial, Fibonacci,
-custom collection processing. Exercises: 6 functions.
 
 ---
 
-## Level 3: Idiomatic Clojure
-
-These lessons teach the patterns that experienced Clojurists reach for daily.
+## Level 3: Idiomatic Clojure (COMPLETED)
 
 ### 09 — Threading Macros
-`src/learn_clojure/09_threading.clj`
-
-`->`, `->>`, `some->`. Transform deeply nested code into readable
-pipelines. Exercises: 6 functions.
-
 ### 10 — Maps In Depth
-`src/learn_clojure/10_maps_in_depth.clj`
-
-`assoc-in`, `update-in`, `merge-with`, `select-keys`, `update-vals`.
-Maps are THE data structure — master them. Exercises: 8 functions.
-
 ### 11 — Function Composition
-`src/learn_clojure/11_composition.clj`
-
-`comp`, `partial`, `juxt`, `complement`, `apply`. Build complex
-behavior from simple, reusable pieces. Exercises: 7 functions.
-
 ### 12 — Atoms and State
-`src/learn_clojure/12_atoms_and_state.clj`
 
-`atom`, `swap!`, `reset!`, `deref`/`@`. Safe state management,
-closures over atoms, building a counter service. Exercises: 9 functions.
+---
+
+## Level 4: ClojureScript & JS Interop
+
+Bridge from Clojure to ClojureScript — the language Logseq is written in.
+
+### 13 — ClojureScript Basics
+`src/learn_clojure/13_clojurescript.cljs`
+
+Differences from Clojure: no ratios, single-threaded, JavaScript types.
+`js/console.log`, `js/Math`, `js/Date`. The `clj->js` and `js->clj`
+conversions. Property access with `.-property` and method calls with
+`.method`. Exercises: JS interop, type conversions, DOM basics.
+
+### 14 — Hiccup
+`src/learn_clojure/14_hiccup.clj`
+
+HTML as Clojure data: `[:div {:class "x"} "hello"]`. Nesting, dynamic
+content with `map`, conditional rendering. This is how all Logseq UI
+is built. Exercises: build page structures, lists, components.
+
+### 15 — Shadow-cljs & Dev Workflow
+`doc/15_shadow_cljs.md`
+
+Setting up a ClojureScript project with shadow-cljs. Build targets,
+hot reload, connecting your Neovim REPL via nREPL. Reading guide
+with a hands-on mini-project.
+
+---
+
+## Level 5: Logseq's UI Layer
+
+Learn Rum — the React wrapper Logseq uses for all its components.
+
+### 16 — Rum Components
+`src/learn_clojure/16_rum.cljs`
+
+`rum/defc` for defining components. Props, children, hiccup rendering.
+Stateless vs stateful components. `rum/local` for local state.
+`rum/reactive` and `rum/react` for reactive atoms. Exercises: build
+interactive components.
+
+### 17 — Protocols & Multimethods
+`src/learn_clojure/17_protocols.clj`
+
+Polymorphism in Clojure. `defprotocol`, `defrecord`, `extend-type`.
+`defmulti`/`defmethod` for dispatch on arbitrary values. Used
+throughout Logseq's codebase. Exercises: define and extend protocols.
+
+---
+
+## Level 6: Logseq's Data Layer
+
+Datascript + Datalog — the core of Logseq's graph database.
+
+### 18 — Datascript & Datalog
+`src/learn_clojure/18_datascript.clj`
+
+In-memory graph database. Schema definition, `d/transact!`, `d/q` for
+Datalog queries. `:where` clauses, `:find` specs, pull patterns. This
+is how Logseq stores and queries all pages, blocks, and properties.
+Exercises: model a notes graph, write queries.
+
+### 19 — Datalog Advanced
+`src/learn_clojure/19_datalog_advanced.clj`
+
+Rules, aggregates, query inputs, pull API, entity API. Recursive
+queries for tree structures (like Logseq's block hierarchy).
+Exercises: complex queries on a sample graph.
+
+---
+
+## Level 7: Async & State Patterns
+
+How Logseq handles async operations and complex state.
+
+### 20 — Promesa (Promises)
+`src/learn_clojure/20_promesa.clj`
+
+`p/let`, `p/do`, `p/chain`, `p/catch`. Logseq's primary async
+pattern. How it differs from core.async. Exercises: async pipelines,
+error handling.
+
+### 21 — Core.async
+`src/learn_clojure/21_core_async.clj`
+
+Channels, `go` blocks, `<!`, `>!`, `alts!`. CSP-style concurrency.
+Used alongside Promesa in Logseq. Exercises: producer/consumer,
+event handling.
+
+### 22 — Malli (Schemas)
+`src/learn_clojure/22_malli.clj`
+
+Data validation and schemas. `m/validate`, `m/explain`, function
+schemas. Used in Logseq for data integrity. Exercises: define
+schemas, validate data.
+
+---
+
+## Level 8: Contributing to Logseq
+
+Put it all together — navigate and contribute to a real codebase.
+
+### 23 — Logseq Codebase Walkthrough
+`doc/23_logseq_walkthrough.md`
+
+Monorepo structure, key namespaces, how data flows from user input
+through Rum components to Datascript. Setting up the dev environment.
+Reading guide with guided code exploration.
+
+### 24 — Your First Contribution
+`doc/24_first_contribution.md`
+
+Finding good-first-issues, reading existing code, writing tests,
+submitting a PR. Guided walkthrough of fixing a real bug or adding
+a small feature.
 
 ---
 
@@ -122,13 +173,22 @@ closures over atoms, building a counter service. Exercises: 9 functions.
 
 | Session | Lessons | Focus |
 |---------|---------|-------|
-| 1       | 01, 02  | Get comfortable with data types and collections |
-| 2       | 03, 04  | Functions and control flow |
-| 3       | 05      | Spend time on sequences — they're fundamental |
-| 4       | 06, 07  | Destructuring and let — practice in the REPL |
-| 5       | 08      | Recursion — take your time |
-| 6       | 09, 10  | Threading and maps — the Clojure sweet spot |
-| 7       | 11, 12  | Composition and state — putting it all together |
+| ~~1~~   | ~~01, 02~~ | ~~Data types and collections~~ DONE |
+| ~~2~~   | ~~03, 04~~ | ~~Functions and control flow~~ DONE |
+| ~~3~~   | ~~05~~ | ~~Sequences~~ DONE |
+| ~~4~~   | ~~06, 07~~ | ~~Destructuring and let~~ DONE |
+| ~~5~~   | ~~08~~ | ~~Recursion~~ DONE |
+| ~~6~~   | ~~09, 10~~ | ~~Threading and maps~~ DONE |
+| ~~7~~   | ~~11, 12~~ | ~~Composition and state~~ DONE |
+| 8       | 13, 14 | ClojureScript basics and Hiccup |
+| 9       | 15     | Shadow-cljs setup — get a CLJS REPL working |
+| 10      | 16     | Rum components — build small UIs |
+| 11      | 17     | Protocols and multimethods |
+| 12      | 18     | Datascript — model and query data |
+| 13      | 19     | Advanced Datalog queries |
+| 14      | 20, 21 | Async with Promesa and core.async |
+| 15      | 22     | Malli schemas |
+| 16      | 23, 24 | Logseq codebase and first contribution |
 
 ## Tips
 
@@ -137,3 +197,4 @@ closures over atoms, building a counter service. Exercises: 9 functions.
 - **Check the test file** if you're stuck — the expected outputs are right there.
 - **Don't peek at solutions too early.** The struggle is where learning happens.
 - **Run tests often.** Fix one function at a time.
+- **Read Logseq source early.** Even before Level 8, browse the code to see patterns in action.
