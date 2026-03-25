@@ -20,7 +20,7 @@
 
 ## Level 4: ClojureScript & JS Interop — IN PROGRESS
 - [x] 13 Hiccup (completed 2026-03-15)
-- [ ] 14 ClojureScript Basics
+- [x] 14 ClojureScript Basics (completed 2026-03-16)
 - [ ] 15 Shadow-cljs & Dev Workflow
 
 ## Level 5: Logseq's UI Layer
